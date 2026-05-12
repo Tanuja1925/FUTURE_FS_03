@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Cart - TARA COLLECTIONS</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <h2>Your Cart 🛒</h2>
+
+    <div id="cart-container"></div>
+
+    <h3 id="total"></h3>
+
+    <button onclick="goToCheckout()">Proceed to Checkout</button>
+
+    <script src="../script.js"></script>
+
+    <script>
+        function loadCart() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let container = document.getElementById("cart-container");
+
+            container.innerHTML = "";
+
+            let total = 0;
+
+            cart.forEach(item => {
+                total += item.price * item.qty;
+
+                container.innerHTML += `
+      <div class="card">
+        <img src="../${item.img}">
+        <h3>${item.name}</h3>
+        <p>₹${item.price}</p>
+
+        <p>Qty: ${item.qty}</p>
+
+        <button onclick="changeQty(${item.id},1)">+</button>
+        <button onclick="changeQty(${item.id},-1)">-</button>
+      </div>
+    `;
+            });
+
+            document.getElementById("total").innerText = "Total: ₹" + total;
+        }
+
+        function changeQty(id, change) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            cart.forEach(item => {
+                if (item.id === id) {
+                    item.qty += change;
+                    if (item.qty <= 0) {
+                        cart = cart.filter(p => p.id !== id);
+                    }
+                }
+            });
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            loadCart();
+        }
+
+        function goToCheckout() {
+            window.location.href = "checkout.html";
+        }
+
+        loadCart();
+    </script>
+
+</body>
+
+</html>

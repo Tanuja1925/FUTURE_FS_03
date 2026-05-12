@@ -1,0 +1,389 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* LANDING */
+.landing {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9eb5, #ffc0cb, #ffe4ec);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* BRAND */
+.brand {
+    font-size: 70px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    animation: fadeIn 2s ease-in-out;
+}
+.brand::before,
+.brand::after { content: "🎀"; margin: 0 10px; }
+
+/* TAGLINE */
+.tagline { font-size: 18px; margin-bottom: 20px; }
+
+/* BUTTON */
+.shop-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    background: linear-gradient(45deg, hotpink, pink);
+    color: white;
+}
+.shop-btn:hover { opacity: 0.8; }
+
+/* ABOUT */
+.about {
+    padding: 60px;
+    text-align: center;
+}
+.about-text {
+    max-width: 700px;
+    margin: 10px auto;
+    line-height: 1.6;
+}
+.about-highlight {
+    margin-top: 20px;
+    font-weight: bold;
+    color: hotpink;
+}
+
+/* COLLECTION */
+.collections {
+    padding: 50px;
+    text-align: center;
+}
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
+
+.card {
+    background: #fff0f5;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    /* VERY IMPORTANT */
+    max-height: 400px;
+     object-fit: contain;
+    /* shows full image */
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;    
+ }
+
+.card button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: hotpink;
+    border: none;
+    color: white;
+    border-radius: 20px; }
+
+/* CATEGORY BUTTONS */
+.categories { margin-top: 20px; }
+
+.cat-btn {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background: #ffe4ec;
+    transition: 0.3s;
+}
+.cat-btn:hover,
+.cat-btn.active {
+    background: hotpink;
+    color: white;
+}
+.cat-btn.active {
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(255,105,180,0.4);
+}
+
+/* DISPLAY GRID */
+.display {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+.display img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* PRODUCT CARD */
+.product-card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.product-card img { transition: 0.3s; }
+.product-card:hover img { transform: scale(1.1); }
+.product-card::after {
+    content: "View";
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    text-align: center;
+    opacity: 0;
+    transition: 0.3s;
+}
+.product-card:hover::after { opacity: 1; }
+
+/* HEART */
+.heart {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 25px;
+    cursor: pointer;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+}
+.heart.active { color: red; }
+
+/* CONTACT */
+.contact {
+    padding: 60px 20px;
+    background: #fff0f5;
+    text-align: center;
+}
+.contact-sub { margin-bottom: 30px; }
+
+.contact-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* FORM */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    gap: 10px;
+}
+.contact-form input,
+.contact-form textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+.contact-form button {
+    background: black;
+    color: white;
+    padding: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.contact-form button:hover { background: hotpink; }
+
+/* INFO */
+.contact-info { text-align: left; }
+.whatsapp-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: green;
+    color: white;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+/* NAVBAR + CART */
+.navbar {
+    position: sticky;
+    top: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+}
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: hotpink;
+    color: white;
+    border-radius: 50%;
+    padding: 3px 6px;
+    font-size: 12px;
+}
+
+/* LOADER */
+#loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: pink;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.landing::after {
+    content: "🎀";
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    font-size: 30px;
+    animation: float 4s infinite;
+}
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* SCROLL FADE */
+.fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s;
+}
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+@media(max-width: 600px) {
+    .brand { font-size: 40px; }
+    .shop-btn { width: 80%; }
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    padding-top: 50px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 80%;
+    max-height: 80%;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer; 
+}
+.filter-buttons {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.filter-buttons button {
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 25px;
+    font-size: 16px;
+    /* medium size */
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.filter-buttons button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #ff1493, #ff69b4);
+}
+
+/* Active button effect (optional premium look) */
+.filter-buttons button:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(255, 20, 147, 0.6); }
+        .card-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+        }
+         .card button {
+             cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 20px;         }
+    
+        .card-buttons button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+    
+        /* Wishlist button */
+        .card-buttons button:first-child {
+            background: #ff85a2;
+            color: white;
+        }
+    
+        /* Order button */
+        .card-buttons button:last-child {
+            background: #ff1493;
+            color: white;
+        }
+    
+        /* Hover effect */
+        .card-buttons button:hover {
+            transform: scale(1.05);     }
+                        input {
+                            padding: 10px;
+                            margin: 10px;
+                            width: 250px;
+                        }
+            
+                        button {
+                            padding: 10px 20px;
+                            margin: 10px;
+                            border: none;
+                            background: hotpink;
+                            color: white;
+                            border-radius: 20px;
+                            cursor: pointer;
+                        }
+            
+                        h2,
+                        h3 {
+                            text-align: center;             }

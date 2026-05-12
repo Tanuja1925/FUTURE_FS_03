@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARA Boutique</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LANDING -->
+<section class="landing" id="home">
+    <h1 class="brand">TARA</h1>
+    <p class="tagline">Elegance for Every Woman</p>
+    <button class="shop-btn" onclick="scrollToSection()">Shop Now</button>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2>About TARA</h2>
+
+    <p class="about-text">
+        At <strong>TARA</strong>, we believe every woman deserves to feel confident,
+        elegant, and unique. Our boutique blends modern style with timeless tradition.
+    </p>
+
+    <p class="about-text">
+        From party wear to casual and traditional outfits, our collections are designed
+        to match your personality and elevate your style.
+    </p>
+
+    <p class="about-highlight">
+        Discover fashion that speaks your story. Step into style with TARA.
+    </p>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="collections" id="collections">
+    <img src="images/casual1.jpg" width="200">
+    <img src="images/casual2.jpg" width="200">
+    <img src="images/party1.jpg" width="200">
+    <img src="images/party2.jpg" width="200">
+    <img src="images/traditional1.jpg" width="200">
+    <img src="images/traditional2.jpg" width="200">
+    <h2>Collections</h2>
+    <div class="filter-buttons">
+        <button onclick="filterProducts('party')">Party Wear</button>
+        <button onclick="filterProducts('casual')">Casual Wear</button>
+        <button onclick="filterProducts('traditional')">Traditional</button></div>
+    <div id="product-container" class="products">
+    </div>
+    <div id="display" class="display"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2>Contact TARA</h2>
+    <p class="contact-sub">
+        We'd love to hear from you 💕 Reach out for orders, queries, or styling help.
+    </p>
+
+    <div class="contact-container">
+
+        <!-- FORM -->
+        <form id="contactForm" class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <input type="email" placeholder="Email Address">
+            <textarea placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+
+        <!-- INFO -->
+        <div class="contact-info">
+            <h3>Visit Us</h3>
+            <p>📍 TARA Boutique, Vishakapatnam</p>
+            <p>📞 +91 8498914708</p>
+            <p>⏰ Mon - Sat: 10AM - 9PM</p>
+
+            <a href="https://wa.me/918341177708" class="whatsapp-btn">
+                💬 Chat on WhatsApp
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- EXTRA UI -->
+<div class="cart-icon">
+    🛍️ <span class="cart-count">0</span>
+</div>
+<a href="pages/cart.html">🛒 Cart</a>
+
+<div id="loader">🎀 Loading TARA...</div>
+
+<script src="script.js"></script>
+</body>
+<!-- ================= WISHLIST PAGE ================= -->
+<!-- pages/wishlist.html -->
+<head>
+<link rel="stylesheet" href="../style.css">
+<img src="${p.img}" onclick="openZoom('${p.img}')">
+</head>
+<body>
+    <!-- IMAGE ZOOM MODAL -->
+    <div id="zoomModal" class="modal">
+        <span class="close" onclick="closeZoom()">&times;</span>
+        <img class="modal-content" id="zoomImg">
+    </div>
+<h2>Wishlist</h2>
+</body>
+</html>
